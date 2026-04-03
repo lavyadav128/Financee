@@ -83,54 +83,56 @@ function App() {
   const categories = [...new Set(transactions.map((t) => t.category))];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-100  transition-all">
+    <div className="min-h-screen bg-gradient-to-br transition-all">
 
       <Header />
 
       <div className="max-w-7xl mx-auto px-4 py-8">
 
-        {/* HEADER */}
-        <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-10">
+        {/* 🔥 HERO HEADER */}
+        <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-6 mb-12">
+
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold">
-               Finance Dashboard
+            <h1 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
+              Finance Dashboard
             </h1>
-            <p className="text-gray-500">
-              Track, analyze & manage your finances effortlessly
+            <p className="text-gray-500 mt-2">
+              Smart insights. Better decisions. Full control.
             </p>
           </div>
 
           {/* ROLE SWITCH */}
-          <div className="flex gap-3">
+          <div className="flex gap-3 bg-white p-2 rounded-full shadow-md">
             {["viewer", "admin"].map((r) => (
               <button
                 key={r}
                 onClick={() => setRole(r)}
                 className={`px-5 py-2 rounded-full text-sm font-semibold transition ${
                   role === r
-                    ? "bg-black text-white shadow-lg"
-                    : "bg-white border hover:bg-gray-100"
+                    ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg"
+                    : "text-gray-600 hover:bg-gray-100"
                 }`}
               >
                 {r.toUpperCase()}
               </button>
             ))}
           </div>
+
         </div>
 
-        {/* SUMMARY */}
-        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 mb-10">
+        {/* 🔥 SUMMARY */}
+        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 mb-12">
           {[
-            { label: "Balance", value: balance, color: "text-blue-600" },
+            { label: "Balance", value: balance, color: "text-indigo-600" },
             { label: "Income", value: income, color: "text-green-600" },
             { label: "Expense", value: expense, color: "text-red-600" }
           ].map((item, i) => (
             <div
               key={i}
-              className="p-6 rounded-2xl bg-white/70 backdrop-blur-md shadow-lg hover:scale-105 transition"
+              className="p-6 rounded-3xl bg-white/80 backdrop-blur-lg shadow-xl hover:scale-105 transition"
             >
-              <p className="text-gray-500">{item.label}</p>
-              <h2 className={`text-3xl font-bold ${item.color}`}>
+              <p className="text-gray-500 text-sm">{item.label}</p>
+              <h2 className={`text-3xl font-bold mt-2 ${item.color}`}>
                 ₹{item.value}
               </h2>
             </div>
@@ -139,7 +141,7 @@ function App() {
 
         {/* FORM */}
         {role === "admin" && (
-          <div className="bg-white rounded-2xl p-6 shadow-lg mb-10">
+          <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl mb-12">
             <h2 className="text-xl font-semibold mb-4">
               Add / Edit Transaction
             </h2>
@@ -148,7 +150,7 @@ function App() {
         )}
 
         {/* FILTERS */}
-        <div className="bg-white rounded-2xl p-6 shadow-lg mb-10">
+        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl mb-12">
           <h2 className="text-xl font-semibold mb-6">Filters</h2>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -157,7 +159,7 @@ function App() {
               placeholder="Search category..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="p-3 border rounded-xl focus:ring-2 focus:ring-blue-400"
+              className="p-3 border rounded-xl focus:ring-2 focus:ring-indigo-400"
             />
 
             <select
@@ -186,17 +188,17 @@ function App() {
             />
           </div>
 
-          <div className="flex gap-3 mt-4 flex-wrap">
+          <div className="flex flex-wrap gap-3 mt-4">
             <button
               onClick={() => setSortType("amount")}
-              className="px-4 py-2 rounded-lg bg-blue-500 text-white"
+              className="px-4 py-2 rounded-lg bg-indigo-500 text-white hover:scale-105 transition"
             >
               Sort by Amount
             </button>
 
             <button
               onClick={() => setSortType("date")}
-              className="px-4 py-2 rounded-lg bg-purple-500 text-white"
+              className="px-4 py-2 rounded-lg bg-purple-500 text-white hover:scale-105 transition"
             >
               Sort by Date
             </button>
@@ -204,7 +206,7 @@ function App() {
         </div>
 
         {/* TRANSACTIONS */}
-        <div className="bg-white rounded-2xl p-6 shadow-lg mb-10">
+        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl mb-12">
           <h2 className="text-xl font-semibold mb-4">Transactions</h2>
 
           {filteredData.length === 0 ? (
@@ -217,13 +219,13 @@ function App() {
         </div>
 
         {/* CHARTS */}
-        <div className="bg-white rounded-2xl p-6 shadow-lg mb-10">
+        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl mb-12">
           <h2 className="text-xl font-semibold mb-4">Analytics</h2>
           <Charts />
         </div>
 
         {/* INSIGHTS */}
-        <div className="bg-white rounded-2xl p-6 shadow-lg mb-10">
+        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl mb-12">
           <h2 className="text-xl font-semibold mb-4">Insights</h2>
           <Insights />
         </div>
@@ -232,7 +234,7 @@ function App() {
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <button
             onClick={() => exportCSV(transactions)}
-            className="bg-black text-white px-6 py-3 rounded-xl shadow-lg hover:scale-105 transition"
+            className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-3 rounded-xl shadow-lg hover:scale-105 transition"
           >
             Export CSV
           </button>

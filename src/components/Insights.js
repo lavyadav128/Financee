@@ -3,29 +3,25 @@ import { useStore } from "../store/useStore";
 export default function Insights() {
   const { transactions } = useStore();
 
-  // 🔹 Handle empty case
-  if (!transactions.length) {
-    return <p>No data available for insights</p>;
-  }
+  const hasData = transactions.length > 0;
 
   // ================================
-  // 🔹 1. CATEGORY TOTALS
+  // 🔹 CATEGORY TOTALS
   // ================================
   const categoryTotals = {};
-
   transactions.forEach((t) => {
     categoryTotals[t.category] =
       (categoryTotals[t.category] || 0) + t.amount;
   });
 
-  const highest = Object.entries(categoryTotals)
-    .sort((a, b) => b[1] - a[1])[0];
+  const highest = hasData
+    ? Object.entries(categoryTotals).sort((a, b) => b[1] - a[1])[0]
+    : ["No Data", 0];
 
   // ================================
-  // 🔹 2. MONTHLY EXPENSES
+  // 🔹 MONTHLY EXPENSES
   // ================================
   const monthlyExpenses = {};
-
   transactions.forEach((t) => {
     if (t.type === "expense") {
       const month = new Date(t.date).toLocaleString("default", {
@@ -41,9 +37,10 @@ export default function Insights() {
   const months = Object.keys(monthlyExpenses);
 
   // ================================
-  // 🔹 3. MONTHLY COMPARISON
+  // 🔹 COMPARISON
   // ================================
-  let comparisonText = "Not enough data";
+  let comparisonText = "Add data to see trends";
+  let comparisonColor = "text-gray-400";
 
   if (months.length >= 2) {
     const last = monthlyExpenses[months[months.length - 1]];
@@ -51,17 +48,20 @@ export default function Insights() {
 
     if (last > prev) {
       comparisonText = "Expenses increased compared to last month";
+      comparisonColor = "text-red-500";
     } else if (last < prev) {
       comparisonText = "Expenses decreased compared to last month";
+      comparisonColor = "text-green-500";
     } else {
       comparisonText = "Expenses stayed the same";
+      comparisonColor = "text-gray-600";
     }
   }
 
   // ================================
-  // 🔹 4. PERCENTAGE CHANGE
+  // 🔹 PERCENT
   // ================================
-  let percentText = "";
+  let percentText = "No data yet";
 
   if (months.length >= 2) {
     const last = monthlyExpenses[months[months.length - 1]];
@@ -81,34 +81,64 @@ export default function Insights() {
   }
 
   // ================================
-  // 🔹 5. FOOD CATEGORY TREND
+  // 🔹 FOOD
   // ================================
   const foodExpenses = transactions
     .filter((t) => t.category === "Food" && t.type === "expense")
     .reduce((a, b) => a + b.amount, 0);
 
-  const foodText =
-    foodExpenses > 0
+  const foodText = hasData
+    ? foodExpenses > 0
       ? `Food expenses total ₹${foodExpenses}`
-      : "No food expenses recorded";
+      : "No food expenses recorded"
+    : "Add transactions to see food insights";
 
-  // ================================
-  // 🔹 UI OUTPUT
-  // ================================
   return (
-    <div className="mt-4">
+    <div className="mt-6 space-y-4">
 
-      {/* 🔹 Highest Category */}
-      <p> Top Category: {highest?.[0]}</p>
+      {/* 🔥 NO DATA MESSAGE */}
+      {!hasData && (
+        <div className="text-center text-gray-400 text-sm">
+          Insights will appear once you add transactions
+        </div>
+      )}
 
-      {/* 🔹 Monthly Comparison */}
-      <p> {comparisonText}</p>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
-      {/* 🔹 Percentage Insight */}
-      {percentText && <p> {percentText}</p>}
+        {/* TOP CATEGORY */}
+        <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-md shadow-lg hover:scale-105 transition">
+          <p className="text-sm text-gray-500">🏆 Top Category</p>
+          <h3 className="text-lg font-bold text-indigo-600 mt-2">
+            {highest?.[0]}
+          </h3>
+        </div>
 
-      {/* 🔹 Food Trend */}
-      <p> {foodText}</p>
+        {/* COMPARISON */}
+        <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-md shadow-lg hover:scale-105 transition">
+          <p className="text-sm text-gray-500">📊 Monthly Trend</p>
+          <h3 className={`text-sm font-semibold mt-2 ${comparisonColor}`}>
+            {comparisonText}
+          </h3>
+        </div>
+
+        {/* PERCENT */}
+        <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-md shadow-lg hover:scale-105 transition">
+          <p className="text-sm text-gray-500">📈 Spending Change</p>
+          <h3 className="text-sm font-semibold mt-2 text-blue-600">
+            {percentText}
+          </h3>
+        </div>
+
+        {/* FOOD */}
+        <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-md shadow-lg hover:scale-105 transition">
+          <p className="text-sm text-gray-500">🍔 Food Insights</p>
+          <h3 className="text-sm font-semibold mt-2 text-purple-600">
+            {foodText}
+          </h3>
+        </div>
+
+      </div>
+
     </div>
   );
 }
