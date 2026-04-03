@@ -7,7 +7,7 @@ This application allows users to track income, expenses, and financial insights 
 
 ##  Live Demo
 
- (Add your deployed link here — e.g., Vercel)
+ [(Add your deployed link here — e.g., Vercel)](https://financee-3wv6.onrender.com)
 
 ---
 
@@ -119,7 +119,7 @@ src/
 ###  Clone the repository
 
 ```bash
-git clone <your-repo-link>
+git clone https://github.com/lavyadav128/Financee.git
 cd frontend
 ```
 
