@@ -19,9 +19,7 @@ export default function Charts() {
           return acc;
         }, {})
       )
-    : [
-        { name: "No Data", value: 1 }
-      ];
+    : [{ name: "No Data", value: 1 }];
 
   // 🔹 MONTHLY DATA
   const monthly = hasData
@@ -48,114 +46,139 @@ export default function Charts() {
         { date: "Day 3", amount: 0 }
       ];
 
-  // 🎨 COLORS
+  // 🎨 MINT COLOR PALETTE
   const COLORS = hasData
-    ? [
-        "#6366F1", "#22C55E", "#F59E0B",
-        "#EF4444", "#0EA5E9", "#A855F7"
-      ]
-    : ["#D1D5DB"]; // gray when no data
+    ? ["#14b8a6", "#22c55e", "#0ea5e9", "#f59e0b", "#ef4444", "#10b981"]
+    : ["#e5e7eb"];
 
   return (
-    <div className="w-full mt-8 space-y-8">
+    <div className="w-full mt-10 space-y-10">
 
-      {/* 🔥 NO DATA MESSAGE */}
+      {/* EMPTY STATE */}
       {!hasData && (
-        <div className="text-center text-gray-500 text-sm">
-          No transaction data yet — charts will update once you add entries
+        <div className="flex flex-col items-center justify-center text-center bg-[#f0fdfa] border border-[#ccfbf1] rounded-2xl p-8 shadow-sm">
+          <div className="text-4xl mb-2">📊</div>
+          <h3 className="text-lg font-semibold text-gray-700">
+            No analytics yet
+          </h3>
+          <p className="text-gray-500 text-sm mt-1">
+            Add transactions to unlock powerful insights
+          </p>
         </div>
       )}
 
-      {/* 🔥 TOP SECTION */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* 🔥 ALL 3 CHARTS */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
 
         {/* 📈 LINE CHART */}
-        <div className="relative p-[1px] rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
-          <div className="bg-white/90 backdrop-blur-md rounded-2xl p-5 h-full shadow-lg">
-
-            <h2 className="text-lg font-semibold text-gray-800 mb-4">
-              📈 Transaction Trend
+        <div className="rounded-2xl bg-[#f0fdfa] border border-[#ccfbf1] shadow-sm hover:shadow-md transition p-6">
+          <div className="mb-4">
+            <h2 className="text-lg font-semibold text-gray-800">
+              Transaction Trend
             </h2>
+            <p className="text-xs text-gray-500">
+              Track your spending over time
+            </p>
+          </div>
 
-            <div className="h-[300px] w-full">
-              <ResponsiveContainer>
-                <LineChart data={lineData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="date" />
-                  <YAxis />
-                  <Tooltip />
-                  <Line
-                    type="monotone"
-                    dataKey="amount"
-                    stroke="#6366F1"
-                    strokeWidth={3}
-                    dot={{ r: 3 }}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
-
+          <div className="h-[300px] w-full">
+            <ResponsiveContainer>
+              <LineChart data={lineData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#ccfbf1" />
+                <XAxis dataKey="date" tick={{ fontSize: 12, fill: "#475569" }} />
+                <YAxis tick={{ fontSize: 12, fill: "#475569" }} />
+                <Tooltip
+                  contentStyle={{
+                    borderRadius: "10px",
+                    border: "1px solid #ccfbf1",
+                    backgroundColor: "#f0fdfa"
+                  }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="amount"
+                  stroke={hasData ? "#14b8a6" : "#9ca3af"}
+                  strokeWidth={3}
+                  dot={{ r: 3 }}
+                  activeDot={{ r: 6 }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
           </div>
         </div>
 
         {/* 🥧 PIE CHART */}
-        <div className="relative p-[1px] rounded-2xl bg-gradient-to-r from-green-400 via-blue-500 to-purple-500">
-          <div className="bg-white/90 backdrop-blur-md rounded-2xl p-5 h-full shadow-lg">
-
-            <h2 className="text-lg font-semibold text-gray-800 mb-4">
-              🥧 Category Distribution
+        <div className="rounded-2xl bg-[#f0fdfa] border border-[#ccfbf1] shadow-sm hover:shadow-md transition p-6">
+          <div className="mb-4">
+            <h2 className="text-lg font-semibold text-gray-800">
+              Category Distribution
             </h2>
+            <p className="text-xs text-gray-500">
+              Where your money goes
+            </p>
+          </div>
 
-            <div className="h-[300px] w-full flex items-center justify-center">
-              <ResponsiveContainer>
-                <PieChart>
-                  <Pie
-                    data={categoryData}
-                    dataKey="value"
-                    nameKey="name"
-                    outerRadius={100}
-                    label
-                  >
-                    {categoryData.map((_, i) => (
-                      <Cell key={i} fill={COLORS[i % COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
-                  <Legend />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-
+          <div className="h-[300px] w-full flex items-center justify-center">
+            <ResponsiveContainer>
+              <PieChart>
+                <Pie
+                  data={categoryData}
+                  dataKey="value"
+                  nameKey="name"
+                  outerRadius={100}
+                  label={hasData}
+                >
+                  {categoryData.map((_, i) => (
+                    <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  contentStyle={{
+                    borderRadius: "10px",
+                    border: "1px solid #ccfbf1",
+                    backgroundColor: "#f0fdfa"
+                  }}
+                />
+                {hasData && <Legend />}
+              </PieChart>
+            </ResponsiveContainer>
           </div>
         </div>
 
-      </div>
-
-      {/* 🔥 MONTHLY BAR CHART */}
-      <div className="relative p-[1px] rounded-2xl bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500">
-        <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 shadow-lg">
-
-          <h2 className="text-lg font-semibold text-gray-800 mb-4">
-            📊 Monthly Comparison
-          </h2>
+        {/* 📊 BAR CHART */}
+        <div className="rounded-2xl bg-[#f0fdfa] border border-[#ccfbf1] shadow-sm hover:shadow-md transition p-6">
+          <div className="mb-4">
+            <h2 className="text-lg font-semibold text-gray-800">
+              Monthly Comparison
+            </h2>
+            <p className="text-xs text-gray-500">
+              Compare your monthly performance
+            </p>
+          </div>
 
           <div className="h-[300px] w-full">
             <ResponsiveContainer>
               <BarChart data={monthly}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                <XAxis dataKey="month" />
-                <YAxis />
-                <Tooltip />
+                <CartesianGrid strokeDasharray="3 3" stroke="#ccfbf1" />
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: "#475569" }} />
+                <YAxis tick={{ fontSize: 12, fill: "#475569" }} />
+                <Tooltip
+                  contentStyle={{
+                    borderRadius: "10px",
+                    border: "1px solid #ccfbf1",
+                    backgroundColor: "#f0fdfa"
+                  }}
+                />
                 <Bar
                   dataKey="total"
-                  fill="#6366F1"
+                  fill={hasData ? "#14b8a6" : "#9ca3af"}
                   radius={[8, 8, 0, 0]}
                 />
               </BarChart>
             </ResponsiveContainer>
           </div>
-
         </div>
+
       </div>
 
     </div>

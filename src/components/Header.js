@@ -21,68 +21,93 @@ export default function Header() {
       position="sticky"
       elevation={0}
       sx={{
-        backdropFilter: "blur(10px)",
+        backdropFilter: "blur(12px)",
         background: darkMode
-          ? "rgba(18,18,18,0.8)"
-          : "rgba(255,255,255,0.8)",
-        borderBottom: "1px solid rgba(0,0,0,0.1)"
+          ? "rgba(18,18,18,0.75)"
+          : "rgba(255,255,255,0.75)",
+        borderBottom: "1px solid rgba(0,0,0,0.08)"
       }}
     >
       <Toolbar
         sx={{
           display: "flex",
           justifyContent: "space-between",
-          px: { xs: 2, md: 4 }
+          px: { xs: 2, md: 6 },
+          py: 1
         }}
       >
-        {/* LEFT SIDE */}
-        <Box display="flex" alignItems="center" gap={1}>
+        {/* 🔹 LEFT SIDE (Brand) */}
+        <Box display="flex" alignItems="center" gap={1.5}>
+
+          {/* LOGO DOT */}
+          <Box
+            sx={{
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              background: "#14B8A6"
+            }}
+          />
+
+          {/* BRAND NAME */}
           <Typography
             variant="h6"
-            fontWeight="bold"
+            fontWeight="600"
             sx={{
-              background: "linear-gradient(90deg, #6366F1, #A855F7)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent"
+              color: darkMode ? "#fff" : "#111",
+              letterSpacing: "0.5px"
             }}
           >
-            💰 Finance Dashboard
+            Finance
+            <span style={{ color: "#14B8A6", marginLeft: 4 }}>
+              Dashboard
+            </span>
           </Typography>
+
         </Box>
 
-        {/* RIGHT SIDE */}
+        {/* 🔹 RIGHT SIDE */}
         <Box display="flex" alignItems="center" gap={2}>
-          
-          {/* DARK MODE */}
+
+          {/* 🌙 DARK MODE */}
           <Tooltip title="Toggle Theme">
             <IconButton
               onClick={toggleDark}
               sx={{
-                bgcolor: darkMode ? "#333" : "#f1f5f9",
+                bgcolor: darkMode ? "#2a2a2a" : "#f1f5f9",
+                borderRadius: "10px",
+                transition: "0.3s",
                 "&:hover": {
-                  transform: "scale(1.1)"
+                  transform: "scale(1.08)",
+                  bgcolor: darkMode ? "#333" : "#e2e8f0"
                 }
               }}
             >
-              {darkMode ? <LightModeIcon /> : <DarkModeIcon />}
+              {darkMode ? (
+                <LightModeIcon sx={{ color: "#facc15" }} />
+              ) : (
+                <DarkModeIcon sx={{ color: "#334155" }} />
+              )}
             </IconButton>
           </Tooltip>
 
-          {/* USER ICON */}
+          {/* 👤 USER PROFILE */}
           <Tooltip title="Profile">
             <Avatar
               sx={{
-                bgcolor: "#6366F1",
+                bgcolor: "#14B8A6",
                 width: 36,
                 height: 36,
                 cursor: "pointer",
+                fontSize: 18,
                 transition: "0.3s",
                 "&:hover": {
-                  transform: "scale(1.1)"
+                  transform: "scale(1.1)",
+                  boxShadow: "0 4px 10px rgba(0,0,0,0.15)"
                 }
               }}
             >
-              <AccountCircleIcon />
+              <AccountCircleIcon fontSize="small" />
             </Avatar>
           </Tooltip>
 

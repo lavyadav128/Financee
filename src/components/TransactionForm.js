@@ -1,6 +1,11 @@
 import { useState, useEffect } from "react";
 import { useStore } from "../store/useStore";
 
+// 🔥 MUI DATE PICKER IMPORTS
+import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import dayjs from "dayjs";
+
 export default function TransactionForm({ editData, setEditData }) {
   const { addTransaction, updateTransaction } = useStore();
 
@@ -13,7 +18,6 @@ export default function TransactionForm({ editData, setEditData }) {
 
   const [error, setError] = useState("");
 
-  // 🔹 Fill form when editing
   useEffect(() => {
     if (editData) {
       setForm(editData);
@@ -40,7 +44,7 @@ export default function TransactionForm({ editData, setEditData }) {
   };
 
   return (
-    <div className="bg-white/80 backdrop-blur-md shadow-xl rounded-2xl p-6">
+    <div className="bg-[#f0fdfa] shadow-md border border-[#ccfbf1] rounded-2xl p-6">
 
       <form onSubmit={handleSubmit} className="space-y-4">
 
@@ -62,7 +66,8 @@ export default function TransactionForm({ editData, setEditData }) {
             onChange={(e) =>
               setForm({ ...form, amount: +e.target.value })
             }
-            className="p-3 border rounded-xl focus:ring-2 focus:ring-blue-400 outline-none"
+            className="p-3 border border-[#ccfbf1] bg-white/70 rounded-xl 
+                       focus:ring-2 focus:ring-[#14b8a6] outline-none transition"
           />
 
           {/* CATEGORY */}
@@ -73,18 +78,46 @@ export default function TransactionForm({ editData, setEditData }) {
             onChange={(e) =>
               setForm({ ...form, category: e.target.value })
             }
-            className="p-3 border rounded-xl focus:ring-2 focus:ring-purple-400 outline-none"
+            className="p-3 border border-[#ccfbf1] bg-white/70 rounded-xl 
+                       focus:ring-2 focus:ring-[#14b8a6] outline-none transition"
           />
 
-          {/* DATE */}
-          <input
-            type="date"
-            value={form.date}
-            onChange={(e) =>
-              setForm({ ...form, date: e.target.value })
-            }
-            className="p-3 border rounded-xl"
-          />
+          {/* DATE PICKER */}
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DatePicker
+              label="Select Date"
+              value={form.date ? dayjs(form.date) : null}
+              onChange={(newValue) =>
+                setForm({
+                  ...form,
+                  date: newValue
+                    ? newValue.format("YYYY-MM-DD")
+                    : ""
+                })
+              }
+              format="DD/MM/YYYY"
+              slotProps={{
+                textField: {
+                  fullWidth: true,
+                  sx: {
+                    backgroundColor: "rgba(255,255,255,0.7)",
+                    borderRadius: "12px",
+                    "& .MuiOutlinedInput-root": {
+                      "& fieldset": {
+                        borderColor: "#ccfbf1"
+                      },
+                      "&:hover fieldset": {
+                        borderColor: "#14b8a6"
+                      },
+                      "&.Mui-focused fieldset": {
+                        borderColor: "#14b8a6"
+                      }
+                    }
+                  }
+                }
+              }}
+            />
+          </LocalizationProvider>
 
           {/* TYPE */}
           <select
@@ -92,7 +125,8 @@ export default function TransactionForm({ editData, setEditData }) {
             onChange={(e) =>
               setForm({ ...form, type: e.target.value })
             }
-            className="p-3 border rounded-xl"
+            className="p-3 border border-[#ccfbf1] bg-white/70 rounded-xl 
+                       focus:ring-2 focus:ring-[#14b8a6] outline-none transition"
           >
             <option value="expense">Expense</option>
             <option value="income">Income</option>
@@ -105,10 +139,10 @@ export default function TransactionForm({ editData, setEditData }) {
 
           <button
             type="submit"
-            className={`flex-1 py-3 rounded-xl text-white font-semibold shadow-md transition ${
+            className={`flex-1 py-3 rounded-xl text-white font-semibold shadow transition ${
               editData
-                ? "bg-green-500 hover:bg-green-600"
-                : "bg-blue-500 hover:bg-blue-600"
+                ? "bg-[#22c55e] hover:bg-[#16a34a]"
+                : "bg-[#14b8a6] hover:bg-[#0f766e]"
             }`}
           >
             {editData ? "Update Transaction" : "Add Transaction"}
@@ -126,11 +160,13 @@ export default function TransactionForm({ editData, setEditData }) {
                   date: ""
                 });
               }}
-              className="flex-1 py-3 rounded-xl border hover:bg-gray-100 transition"
+              className="flex-1 py-3 rounded-xl border border-[#ccfbf1] 
+                         hover:bg-[#ccfbf1] transition"
             >
               Cancel
             </button>
           )}
+
         </div>
 
       </form>

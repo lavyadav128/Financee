@@ -22,29 +22,48 @@ export default function TransactionList({ setEditData, data }) {
 
   return (
     <Paper
-      elevation={3}
+      elevation={0}
       sx={{
-        borderRadius: 3,
-        overflow: "hidden"
+        borderRadius: "16px",
+        overflow: "hidden",
+        background: "#f0fdfa",
+        border: "1px solid #ccfbf1"
       }}
     >
       {list.length === 0 ? (
-        <Typography align="center" sx={{ p: 3 }}>
+        <Typography align="center" sx={{ p: 3, color: "#64748b" }}>
           No transactions found
         </Typography>
       ) : (
-        <TableContainer sx={{ maxHeight: 450 }}>
+        <TableContainer>
           <Table stickyHeader>
 
             {/* 🔹 HEADER */}
             <TableHead>
               <TableRow>
-                <TableCell sx={{ fontWeight: "bold" }}>Date</TableCell>
-                <TableCell sx={{ fontWeight: "bold" }}>Amount</TableCell>
-                <TableCell sx={{ fontWeight: "bold" }}>Category</TableCell>
-                <TableCell sx={{ fontWeight: "bold" }}>Type</TableCell>
+                {["Date", "Amount", "Category", "Type"].map((h) => (
+                  <TableCell
+                    key={h}
+                    sx={{
+                      fontWeight: 600,
+                      background: "#e6fffa",
+                      color: "#334155",
+                      borderBottom: "1px solid #ccfbf1"
+                    }}
+                  >
+                    {h}
+                  </TableCell>
+                ))}
+
                 {role === "admin" && (
-                  <TableCell sx={{ fontWeight: "bold" }}>
+                  <TableCell
+                    sx={{
+                      fontWeight: 600,
+                      background: "#e6fffa",
+                      color: "#334155",
+                      borderBottom: "1px solid #ccfbf1"
+                    }}
+                  >
                     Actions
                   </TableCell>
                 )}
@@ -57,26 +76,22 @@ export default function TransactionList({ setEditData, data }) {
                 <TableRow
                   key={t.id}
                   sx={{
-                    transition: "0.3s",
+                    transition: "0.2s",
                     "&:hover": {
-                      backgroundColor: "rgba(99,102,241,0.08)",
-                      transform: "scale(1.01)"
+                      backgroundColor: "#f8fafc" // subtle neutral hover
                     }
                   }}
                 >
                   {/* DATE */}
                   <TableCell>
-                    <Typography variant="body2">
+                    <Typography variant="body2" color="#475569">
                       {t.date}
                     </Typography>
                   </TableCell>
 
                   {/* AMOUNT */}
                   <TableCell>
-                    <Typography
-                      fontWeight="bold"
-                      color={t.type === "income" ? "green" : "red"}
-                    >
+                    <Typography fontWeight={600} color="#1f2937">
                       ₹{t.amount}
                     </Typography>
                   </TableCell>
@@ -85,9 +100,10 @@ export default function TransactionList({ setEditData, data }) {
                   <TableCell>
                     <Chip
                       label={t.category}
+                      size="small"
                       sx={{
-                        backgroundColor: "#eef2ff",
-                        color: "#4f46e5",
+                        backgroundColor: "#ecfdf5",
+                        color: "#334155",
                         fontWeight: 500
                       }}
                     />
@@ -97,9 +113,13 @@ export default function TransactionList({ setEditData, data }) {
                   <TableCell>
                     <Chip
                       label={t.type}
-                      color={t.type === "income" ? "success" : "error"}
                       size="small"
-                      sx={{ textTransform: "capitalize" }}
+                      sx={{
+                        textTransform: "capitalize",
+                        backgroundColor: "#f1f5f9",
+                        color: "#475569",
+                        fontWeight: 500
+                      }}
                     />
                   </TableCell>
 
@@ -109,21 +129,25 @@ export default function TransactionList({ setEditData, data }) {
                       <IconButton
                         onClick={() => setEditData(t)}
                         sx={{
-                          color: "#6366F1",
-                          "&:hover": { transform: "scale(1.2)" }
+                          color: "#64748b",
+                          "&:hover": {
+                            backgroundColor: "#e2e8f0"
+                          }
                         }}
                       >
-                        <EditIcon />
+                        <EditIcon fontSize="small" />
                       </IconButton>
 
                       <IconButton
                         onClick={() => deleteTransaction(t.id)}
                         sx={{
-                          color: "#EF4444",
-                          "&:hover": { transform: "scale(1.2)" }
+                          color: "#64748b",
+                          "&:hover": {
+                            backgroundColor: "#e2e8f0"
+                          }
                         }}
                       >
-                        <DeleteIcon />
+                        <DeleteIcon fontSize="small" />
                       </IconButton>
                     </TableCell>
                   )}

@@ -6,6 +6,9 @@ import Charts from "./components/Charts";
 import Insights from "./components/Insights";
 import { useStore } from "./store/useStore";
 import { exportCSV } from "./utils/exportCSV";
+import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import dayjs from "dayjs";
 
 function App() {
   const { transactions, role, darkMode, setRole } = useStore();
@@ -83,34 +86,36 @@ function App() {
   const categories = [...new Set(transactions.map((t) => t.category))];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br transition-all">
+    <div className="min-h-screen bg-[#eef7f5]">
 
       <Header />
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 py-8 md:py-10">
 
-        {/* 🔥 HERO HEADER */}
-        <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-6 mb-12">
+        {/* HERO */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
 
           <div>
-            <h1 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
-              Finance Dashboard
+            <h1 className="text-3xl md:text-5xl font-bold text-gray-800 leading-tight">
+              Take control of your <br />
+              <span className="text-teal-600">finances</span>
             </h1>
-            <p className="text-gray-500 mt-2">
-              Smart insights. Better decisions. Full control.
+
+            <p className="text-gray-500 mt-3 text-sm md:text-base max-w-md">
+              Track spending, analyze trends, and make smarter financial decisions.
             </p>
           </div>
 
           {/* ROLE SWITCH */}
-          <div className="flex gap-3 bg-white p-2 rounded-full shadow-md">
+          <div className="flex gap-2 bg-white/70 backdrop-blur-md p-1.5 rounded-full border border-[#ccfbf1] shadow-sm">
             {["viewer", "admin"].map((r) => (
               <button
                 key={r}
                 onClick={() => setRole(r)}
-                className={`px-5 py-2 rounded-full text-sm font-semibold transition ${
+                className={`px-4 py-2 rounded-full text-xs md:text-sm font-medium transition ${
                   role === r
-                    ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg"
-                    : "text-gray-600 hover:bg-gray-100"
+                    ? "bg-teal-600 text-white"
+                    : "text-gray-600 hover:bg-[#ecfdf5]"
                 }`}
               >
                 {r.toUpperCase()}
@@ -120,19 +125,19 @@ function App() {
 
         </div>
 
-        {/* 🔥 SUMMARY */}
-        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 mb-12">
+        {/* SUMMARY CARDS */}
+        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 mb-10">
           {[
-            { label: "Balance", value: balance, color: "text-indigo-600" },
-            { label: "Income", value: income, color: "text-green-600" },
-            { label: "Expense", value: expense, color: "text-red-600" }
+            { label: "Balance", value: balance },
+            { label: "Income", value: income },
+            { label: "Expense", value: expense }
           ].map((item, i) => (
             <div
               key={i}
-              className="p-6 rounded-3xl bg-white/80 backdrop-blur-lg shadow-xl hover:scale-105 transition"
+              className="bg-[#f0fdfa] border border-[#ccfbf1] rounded-2xl p-5 shadow-sm hover:shadow-md transition"
             >
-              <p className="text-gray-500 text-sm">{item.label}</p>
-              <h2 className={`text-3xl font-bold mt-2 ${item.color}`}>
+              <p className="text-gray-500 text-xs md:text-sm">{item.label}</p>
+              <h2 className="text-2xl md:text-3xl font-semibold mt-2 text-gray-800">
                 ₹{item.value}
               </h2>
             </div>
@@ -141,8 +146,8 @@ function App() {
 
         {/* FORM */}
         {role === "admin" && (
-          <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl mb-12">
-            <h2 className="text-xl font-semibold mb-4">
+          <div className="bg-[#f0fdfa] border border-[#ccfbf1] rounded-2xl p-5 shadow-sm mb-10">
+            <h2 className="text-lg font-semibold mb-4 text-gray-800">
               Add / Edit Transaction
             </h2>
             <TransactionForm editData={editData} setEditData={setEditData} />
@@ -150,22 +155,23 @@ function App() {
         )}
 
         {/* FILTERS */}
-        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl mb-12">
-          <h2 className="text-xl font-semibold mb-6">Filters</h2>
+        <div className="bg-[#f0fdfa] border border-[#ccfbf1] rounded-2xl p-5 shadow-sm mb-10">
+          <h2 className="text-lg font-semibold mb-5 text-gray-800">Filters</h2>
 
           <div className="grid gap-4 md:grid-cols-2">
+
             <input
               type="text"
               placeholder="Search category..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="p-3 border rounded-xl focus:ring-2 focus:ring-indigo-400"
+              className="p-3 rounded-xl border border-[#ccfbf1] bg-white focus:ring-2 focus:ring-teal-500 outline-none"
             />
 
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="p-3 border rounded-xl"
+              className="p-3 rounded-xl border border-[#ccfbf1] bg-white"
             >
               <option value="">All Categories</option>
               {categories.map((c, i) => (
@@ -173,32 +179,57 @@ function App() {
               ))}
             </select>
 
-            <input
-              type="date"
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-              className="p-3 border rounded-xl"
-            />
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DatePicker
+                label="Start Date"
+                value={startDate ? dayjs(startDate) : null}
+                onChange={(newValue) =>
+                  setStartDate(
+                    newValue ? newValue.format("YYYY-MM-DD") : ""
+                  )
+                }
+                format="DD/MM/YYYY"
+                slotProps={{
+                  textField: {
+                    fullWidth: true,
+                    className: "bg-white rounded-xl"
+                  }
+                }}
+              />
+            </LocalizationProvider>
 
-            <input
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-              className="p-3 border rounded-xl"
-            />
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DatePicker
+                label="End Date"
+                value={endDate ? dayjs(endDate) : null}
+                onChange={(newValue) =>
+                  setEndDate(
+                    newValue ? newValue.format("YYYY-MM-DD") : ""
+                  )
+                }
+                format="DD/MM/YYYY"
+                slotProps={{
+                  textField: {
+                    fullWidth: true,
+                    className: "bg-white rounded-xl"
+                  }
+                }}
+              />
+            </LocalizationProvider>
+
           </div>
 
-          <div className="flex flex-wrap gap-3 mt-4">
+          <div className="flex flex-wrap gap-3 mt-5">
             <button
               onClick={() => setSortType("amount")}
-              className="px-4 py-2 rounded-lg bg-indigo-500 text-white hover:scale-105 transition"
+              className="px-4 py-2 rounded-lg bg-teal-600 text-white hover:bg-teal-700 transition text-sm"
             >
               Sort by Amount
             </button>
 
             <button
               onClick={() => setSortType("date")}
-              className="px-4 py-2 rounded-lg bg-purple-500 text-white hover:scale-105 transition"
+              className="px-4 py-2 rounded-lg bg-gray-800 text-white hover:bg-black transition text-sm"
             >
               Sort by Date
             </button>
@@ -206,8 +237,10 @@ function App() {
         </div>
 
         {/* TRANSACTIONS */}
-        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl mb-12">
-          <h2 className="text-xl font-semibold mb-4">Transactions</h2>
+        <div className="bg-[#f0fdfa] border border-[#ccfbf1] rounded-2xl p-5 shadow-sm mb-10">
+          <h2 className="text-lg font-semibold mb-4 text-gray-800">
+            Transactions
+          </h2>
 
           {filteredData.length === 0 ? (
             <p className="text-center text-gray-500">
@@ -219,29 +252,33 @@ function App() {
         </div>
 
         {/* CHARTS */}
-        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl mb-12">
-          <h2 className="text-xl font-semibold mb-4">Analytics</h2>
+        <div className="bg-[#f0fdfa] border border-[#ccfbf1] rounded-2xl p-5 shadow-sm mb-10">
+          <h2 className="text-lg font-semibold mb-4 text-gray-800">
+            Analytics
+          </h2>
           <Charts />
         </div>
 
         {/* INSIGHTS */}
-        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl mb-12">
-          <h2 className="text-xl font-semibold mb-4">Insights</h2>
+        <div className="bg-[#f0fdfa] border border-[#ccfbf1] rounded-2xl p-5 shadow-sm mb-10">
+          <h2 className="text-lg font-semibold mb-4 text-gray-800">
+            Insights
+          </h2>
           <Insights />
         </div>
 
         {/* EXPORT */}
-        <div className="flex flex-col sm:flex-row justify-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-center gap-3">
           <button
             onClick={() => exportCSV(transactions)}
-            className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-3 rounded-xl shadow-lg hover:scale-105 transition"
+            className="bg-teal-600 text-white px-6 py-3 rounded-xl hover:bg-teal-700 transition text-sm"
           >
             Export CSV
           </button>
 
           <button
             onClick={exportJSON}
-            className="border px-6 py-3 rounded-xl hover:bg-gray-100"
+            className="border border-[#ccfbf1] px-6 py-3 rounded-xl hover:bg-[#ecfdf5] transition text-sm"
           >
             Export JSON
           </button>

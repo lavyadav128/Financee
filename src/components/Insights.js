@@ -51,7 +51,7 @@ export default function Insights() {
       comparisonColor = "text-red-500";
     } else if (last < prev) {
       comparisonText = "Expenses decreased compared to last month";
-      comparisonColor = "text-green-500";
+      comparisonColor = "text-green-600";
     } else {
       comparisonText = "Expenses stayed the same";
       comparisonColor = "text-gray-600";
@@ -94,45 +94,59 @@ export default function Insights() {
     : "Add transactions to see food insights";
 
   return (
-    <div className="mt-6 space-y-4">
+    <div className="mt-8 space-y-6">
 
-      {/* 🔥 NO DATA MESSAGE */}
+      {/* EMPTY STATE */}
       {!hasData && (
-        <div className="text-center text-gray-400 text-sm">
-          Insights will appear once you add transactions
+        <div className="text-center py-10 rounded-2xl bg-[#f0fdfa] border border-dashed border-[#ccfbf1]">
+          <h3 className="text-lg font-semibold text-gray-600">
+            📊 No Insights Yet
+          </h3>
+          <p className="text-sm text-gray-500 mt-2">
+            Add transactions to unlock smart analytics & insights
+          </p>
         </div>
       )}
 
+      {/* INSIGHT CARDS */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
         {/* TOP CATEGORY */}
-        <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-md shadow-lg hover:scale-105 transition">
-          <p className="text-sm text-gray-500">🏆 Top Category</p>
-          <h3 className="text-lg font-bold text-indigo-600 mt-2">
+        <div className="p-6 rounded-2xl bg-[#f0fdfa] border border-[#ccfbf1] shadow-sm hover:shadow-md hover:scale-105 transition">
+          <p className="text-sm text-gray-500 flex items-center gap-1">
+            🏆 Top Category
+          </p>
+          <h3 className="text-xl font-bold text-[#0f766e] mt-2">
             {highest?.[0]}
           </h3>
         </div>
 
         {/* COMPARISON */}
-        <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-md shadow-lg hover:scale-105 transition">
-          <p className="text-sm text-gray-500">📊 Monthly Trend</p>
+        <div className="p-6 rounded-2xl bg-[#f0fdfa] border border-[#ccfbf1] shadow-sm hover:shadow-md hover:scale-105 transition">
+          <p className="text-sm text-gray-500 flex items-center gap-1">
+            📊 Monthly Trend
+          </p>
           <h3 className={`text-sm font-semibold mt-2 ${comparisonColor}`}>
             {comparisonText}
           </h3>
         </div>
 
         {/* PERCENT */}
-        <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-md shadow-lg hover:scale-105 transition">
-          <p className="text-sm text-gray-500">📈 Spending Change</p>
-          <h3 className="text-sm font-semibold mt-2 text-blue-600">
+        <div className="p-6 rounded-2xl bg-[#f0fdfa] border border-[#ccfbf1] shadow-sm hover:shadow-md hover:scale-105 transition">
+          <p className="text-sm text-gray-500 flex items-center gap-1">
+            📈 Spending Change
+          </p>
+          <h3 className="text-sm font-semibold mt-2 text-[#0f766e]">
             {percentText}
           </h3>
         </div>
 
         {/* FOOD */}
-        <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-md shadow-lg hover:scale-105 transition">
-          <p className="text-sm text-gray-500">🍔 Food Insights</p>
-          <h3 className="text-sm font-semibold mt-2 text-purple-600">
+        <div className="p-6 rounded-2xl bg-[#f0fdfa] border border-[#ccfbf1] shadow-sm hover:shadow-md hover:scale-105 transition">
+          <p className="text-sm text-gray-500 flex items-center gap-1">
+            🍔 Food Insights
+          </p>
+          <h3 className="text-sm font-semibold mt-2 text-[#0f766e]">
             {foodText}
           </h3>
         </div>
