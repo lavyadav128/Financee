@@ -5,9 +5,7 @@ export default function Insights() {
 
   const hasData = transactions.length > 0;
 
-  // ================================
   // 🔹 CATEGORY TOTALS
-  // ================================
   const categoryTotals = {};
   transactions.forEach((t) => {
     categoryTotals[t.category] =
@@ -18,9 +16,7 @@ export default function Insights() {
     ? Object.entries(categoryTotals).sort((a, b) => b[1] - a[1])[0]
     : ["No Data", 0];
 
-  // ================================
   // 🔹 MONTHLY EXPENSES
-  // ================================
   const monthlyExpenses = {};
   transactions.forEach((t) => {
     if (t.type === "expense") {
@@ -36,9 +32,7 @@ export default function Insights() {
 
   const months = Object.keys(monthlyExpenses);
 
-  // ================================
   // 🔹 COMPARISON
-  // ================================
   let comparisonText = "Add data to see trends";
   let comparisonColor = "text-gray-400";
 
@@ -58,9 +52,7 @@ export default function Insights() {
     }
   }
 
-  // ================================
   // 🔹 PERCENT
-  // ================================
   let percentText = "No data yet";
 
   if (months.length >= 2) {
@@ -80,9 +72,7 @@ export default function Insights() {
     }
   }
 
-  // ================================
   // 🔹 FOOD
-  // ================================
   const foodExpenses = transactions
     .filter((t) => t.category === "Food" && t.type === "expense")
     .reduce((a, b) => a + b.amount, 0);

@@ -69,28 +69,6 @@ export default function Header() {
         {/* 🔹 RIGHT SIDE */}
         <Box display="flex" alignItems="center" gap={2}>
 
-          {/* 🌙 DARK MODE */}
-          <Tooltip title="Toggle Theme">
-            <IconButton
-              onClick={toggleDark}
-              sx={{
-                bgcolor: darkMode ? "#2a2a2a" : "#f1f5f9",
-                borderRadius: "10px",
-                transition: "0.3s",
-                "&:hover": {
-                  transform: "scale(1.08)",
-                  bgcolor: darkMode ? "#333" : "#e2e8f0"
-                }
-              }}
-            >
-              {darkMode ? (
-                <LightModeIcon sx={{ color: "#facc15" }} />
-              ) : (
-                <DarkModeIcon sx={{ color: "#334155" }} />
-              )}
-            </IconButton>
-          </Tooltip>
-
           {/* 👤 USER PROFILE */}
           <Tooltip title="Profile">
             <Avatar

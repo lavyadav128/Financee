@@ -1,9 +1,7 @@
 import { create } from "zustand";
 import { v4 as uuidv4 } from "uuid";
 
-// ================================
 // 🔹 STORAGE KEYS (CLEAN + CENTRALIZED)
-// ================================
 const STORAGE_KEYS = {
   DATA: "data",
   ROLE: "role",
@@ -11,9 +9,7 @@ const STORAGE_KEYS = {
   FILTERS: "filters"
 };
 
-// ================================
 // 🔹 SAFE LOAD (NO CRASH)
-// ================================
 const load = (key, fallback) => {
   try {
     const value = localStorage.getItem(key);
@@ -24,9 +20,7 @@ const load = (key, fallback) => {
   }
 };
 
-// ================================
 // 🔹 SAFE SAVE
-// ================================
 const save = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value));
@@ -35,14 +29,10 @@ const save = (key, value) => {
   }
 };
 
-// ================================
 // 🔹 ZUSTAND STORE
-// ================================
 export const useStore = create((set, get) => ({
 
-  // ================================
   // 🔹 STATE
-  // ================================
   transactions: load(STORAGE_KEYS.DATA, []),
 
   role: load(STORAGE_KEYS.ROLE, "viewer"),
@@ -54,9 +44,7 @@ export const useStore = create((set, get) => ({
     type: ""
   }),
 
-  // ================================
   // 🔹 TRANSACTIONS
-  // ================================
 
   addTransaction: (t) =>
     set((state) => {
@@ -93,17 +81,13 @@ export const useStore = create((set, get) => ({
       return { transactions: updated };
     }),
 
-  // ================================
   // 🔹 ROLE
-  // ================================
   setRole: (role) => {
     save(STORAGE_KEYS.ROLE, role);
     set({ role });
   },
 
-  // ================================
   // 🔹 DARK MODE
-  // ================================
   toggleDark: () =>
     set((state) => {
       const updated = !state.darkMode;
@@ -112,9 +96,7 @@ export const useStore = create((set, get) => ({
       return { darkMode: updated };
     }),
 
-  // ================================
   // 🔹 FILTERS
-  // ================================
   setFilters: (newFilters) =>
     set((state) => {
       const updated = { ...state.filters, ...newFilters };
@@ -131,9 +113,7 @@ export const useStore = create((set, get) => ({
       return { filters: reset };
     }),
 
-  // ================================
-  // 🔥 BONUS (NO FUNCTIONAL CHANGE)
-  // ================================
+  //  BONUS (NO FUNCTIONAL CHANGE)
 
   clearAllTransactions: () =>
     set(() => {
